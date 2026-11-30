@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Remote Control</string>
+    <string name="accessibility_service_description">Allows this app to perform remote taps, swipes and navigation on this device when you issue commands from another phone.</string>
+    <string name="notification_channel_name">Remote Control</string>
+    <string name="notification_channel_desc">Keeps the command listener running</string>
+    <string name="notification_title">Remote Control active</string>
+    <string name="notification_text">Listening for commands…</string>
+</resources>

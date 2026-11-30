@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "devices": {
+      ".read": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'",
+
+      "$deviceId": {
+        ".read": "auth != null && (
+          auth.uid === 'PASTE_ADMIN_UID_HERE' ||
+          data.child('meta').child('uid').val() === auth.uid
+        )",
+
+        "meta": {
+          ".write": "auth != null && (
+            (!data.exists() && newData.child('uid').val() === auth.uid) ||
+            (data.child('uid').val() === auth.uid)
+          )",
+          ".read": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'"
+        },
+
+        "commands": {
+          ".write": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'",
+          ".read": "auth != null && (
+            auth.uid === 'PASTE_ADMIN_UID_HERE' ||
+            root.child('devices').child($deviceId).child('meta').child('uid').val() === auth.uid
+          )",
+          "$cmdId": {
+            ".write": "auth != null && (
+              auth.uid === 'PASTE_ADMIN_UID_HERE' ||
+              root.child('devices').child($deviceId).child('meta').child('uid').val() === auth.uid
+            )",
+            ".validate": "newData.hasChildren(['id', 'type', 'status'])"
+          }
+        },
+
+        "results": {
+          ".write": "auth != null && root.child('devices').child($deviceId).child('meta').child('uid').val() === auth.uid",
+          ".read": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE'",
+          "$resultId": {
+            ".validate": "newData.hasChildren(['id', 'success', 'message'])"
+          }
+        }
+      }
+    }
+  }
+}

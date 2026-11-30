@@ -1,0 +1,18 @@
+#!/bin/sh
+# Gradle start-up script (minimal bootstrap)
+DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAPPER_JAR="$DIR/gradle/wrapper/gradle-wrapper.jar"
+PROPS="$DIR/gradle/wrapper/gradle-wrapper.properties"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  echo "gradle-wrapper.jar not found. Generating with system gradle if available…"
+  if command -v gradle >/dev/null 2>&1; then
+    (cd "$DIR" && gradle wrapper --gradle-version 8.9)
+  else
+    echo "ERROR: Place gradle-wrapper.jar in gradle/wrapper/ or install Gradle."
+    exit 1
+  fi
+fi
+
+# Standard wrapper launch
+exec java -classpath "$WRAPPER_JAR" org.gradle.wrapper.GradleWrapperMain "$@"
